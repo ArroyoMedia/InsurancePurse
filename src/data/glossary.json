@@ -1,0 +1,364 @@
+{
+ "auto-insurance": [
+  {
+   "tab": "Basic Terms to Know",
+   "heading": "Basic Terms to Know",
+   "intro": "Basic Terms to Know:",
+   "items": [
+    {
+     "term": "Claim",
+     "def": "If you have a loss that is covered by the terms of your car insurance, you can file an insurance claim with your insurance company for coverage, compensation or for representation if you are liable for damages."
+    },
+    {
+     "term": "Deductible",
+     "def": "A deductible is the amount you need to pay before your insurance company begins to pay for your damages or loss. You choose the deductible amount when you buy insurance."
+    },
+    {
+     "term": "Premium",
+     "def": "The premium is the amount you agree to pay in exchange for protection from an insurance company. Annual and monthly payments are how most people pay for insurance. Others pay semi-annually or quarterly."
+    },
+    {
+     "term": "Liability",
+     "def": "A liability, in general, is an obligation to, or something you owe someone, as a legal financial debt. Liability insurance protects you against legal costs and payouts you would otherwise be responsible to pay out-of-pocket."
+    }
+   ]
+  },
+  {
+   "tab": "Car Insurance Coverage",
+   "heading": "Car Insurance Coverage",
+   "intro": "Car Insurance Coverage:",
+   "items": [
+    {
+     "term": "Simplified",
+     "def": ""
+    },
+    {
+     "term": "Bodily Injury Liability",
+     "def": "This form of coverage is required in every state. It covers bodily injuries to a third party in an accident that was deemed your fault."
+    },
+    {
+     "term": "Property Damage Liability",
+     "def": "This form of coverage is required in every state. It covers property damage and loss of use to a third party."
+    },
+    {
+     "term": "Premium",
+     "def": "Drivers in the US have a lot of options when it comes to car insurance. With hundreds of companies."
+    },
+    {
+     "term": "Liability",
+     "def": "How much is car insurance for your vehicle? Your make and model are one of the biggest factors in determining the price you pay."
+    }
+   ]
+  },
+  {
+   "tab": "Factors that Affect Car Insurance Rates",
+   "heading": "Factors that Affect Car Insurance Rates",
+   "intro": "Factors that Affect Car Insurance Rates",
+   "items": [
+    {
+     "term": "Location",
+     "def": "Your location is one of the biggest factors in determining your insurance rates. Insurance premiums for state-minimum coverage vary by up to"
+    },
+    {
+     "term": "318!",
+     "def": ""
+    },
+    {
+     "term": "Car Make & Model",
+     "def": "The safer the vehicle, the cheaper the insurance (sometimes). Insurance companies prefer to insure safe vehicles as they're less likely to have expensive repairs. So what you drive is just as important as how you drive."
+    },
+    {
+     "term": "High-Risk Violations",
+     "def": "If you're getting into a lot of accidents or receiving speeding tickets, it will impact your insurance premiums. Insurance providers reward safe driving habits, so be sure to keep your high-risk violations to a minimum."
+    },
+    {
+     "term": "Credit History",
+     "def": "Some states actually take your credit history into account when determining your premiums. Indiviuals with good credit can save some money each month in the majority of US states."
+    }
+   ]
+  }
+ ],
+ "home-insurance": [
+  {
+   "tab": "Basic Terms to Know",
+   "heading": "Home Insurance: Basic Terms to Know",
+   "intro": "",
+   "items": [
+    {
+     "term": "Claim",
+     "def": "If you have a loss that is covered by the terms of your home insurance, you can file an insurance claim with your insurance company for coverage, compensation or for representation if you are liable for damages."
+    },
+    {
+     "term": "Deductible",
+     "def": "A deductible is the amount you need to pay before your insurance company begins to pay for your damages or loss. You choose the deductible amount when you buy insurance."
+    },
+    {
+     "term": "Premium",
+     "def": "The premium is the amount you agree to pay in exchange for protection from an insurance company. Annual and monthly payments are how most people pay for insurance. Others pay semi-annually or quarterly."
+    },
+    {
+     "term": "Liability",
+     "def": "A liability, in general, is an obligation to, or something you owe someone, as a legal financial debt. Liability insurance protects you against legal costs and payouts you would otherwise be responsible to pay out-of-pocket."
+    }
+   ]
+  },
+  {
+   "tab": "Home Insurance Coverage",
+   "heading": "Home Insurance Coverage: Simplified",
+   "intro": "",
+   "items": [
+    {
+     "term": "Dwelling",
+     "def": "Pays to repair or rebuild the physical structure of your home after a covered loss. This coverage should be high enough to pay for a full rebuild of your home."
+    },
+    {
+     "term": "Personal Property",
+     "def": "Pays to repair or replace everything inside your home — from furniture and electronics to appliances and clothing — after a covered loss. This coverage is typically set at 50% of your dwelling limit, but some insurers will let you increase your personal property coverage to as high as 70%, depending on your coverage needs."
+    },
+    {
+     "term": "Personal Liability",
+     "def": "Pays for legal and medical expenses if you’re legally responsible for injuring someone or damaging their property. Most insurers offer anywhere from $100,000 to $500,000 in personal liability coverage."
+    },
+    {
+     "term": "Loss of Use",
+     "def": "Covers the cost of hotel stays, dining out, dry cleaning, and other additional living expenses when you’re unable to stay at your house after a covered loss. This coverage is typically set at 20% of your dwelling limit."
+    }
+   ]
+  },
+  {
+   "tab": "Factors that Affect Rates",
+   "heading": "Factors that Affect: Rates",
+   "intro": "",
+   "items": [
+    {
+     "term": "Location",
+     "def": "Your premium is mostly determined by your home’s risk of being burglarized or damaged by a natural disaster like wind or wildfire.This means homes in larger cities, close to the coast, or in wildfire zones are more expensive than those in more remote areas free of natural disaster zones."
+    },
+    {
+     "term": "Your Home's Characteristics",
+     "def": "The age, square footage, number of rooms, building type of your home, condition of its electrical and plumbing, and the age of the roof will all affect the price of your insurance."
+    },
+    {
+     "term": "Dwelling Amount",
+     "def": "The cost to rebuild your home and the amount of personal property protection you choose will affect the price of your insurance the most."
+    },
+    {
+     "term": "Deductible",
+     "def": "The lower your deductible, the more expensive your insurance will be. Choose a higher deductible to save the most on your insurance."
+    }
+   ]
+  }
+ ],
+ "health-insurance": [
+  {
+   "tab": "Basic Terms to Know",
+   "heading": "Health Insurance: Basic Terms to Know",
+   "intro": "",
+   "items": [
+    {
+     "term": "Premium",
+     "def": "Premium refers to the amount of money you pay for your health insurance. If your insurance is provided by your employer, the premium is split between you and your employer. If you pay for your own insurance, you pay 100% of your premium or you can have it subsidized through the Affordable Care Act."
+    },
+    {
+     "term": "Deductible",
+     "def": "A deductible is an amount you need to pay before your insurance company begins to cover any expenses. You can usually choose the deductible amount when you buy insurance."
+    },
+    {
+     "term": "Out-of-pocket maximums",
+     "def": "This is the most a policyholder would have to share in health care costs on an annual basis."
+    },
+    {
+     "term": "Health savings account (HSA)",
+     "def": "This saving account allows you to save money pre-tax dollars which you can spend on qualified medical expenses"
+    }
+   ]
+  },
+  {
+   "tab": "What is the Affordable Care Act?",
+   "heading": "What is the Affordable Care Act?",
+   "intro": "The “Affordable Care Act” (ACA) is the name for the comprehensive health care reform law and its amendments. The law addresses health insurance coverage, health care costs, and preventive care. The law was enacted in two parts: The Patient Protection and Affordable Care Act was signed into law on March 23, 2010 and was amended by the Health Care and Education Reconciliation Act on March 30, 2010.",
+   "items": []
+  },
+  {
+   "tab": "Different type of Health Plans?",
+   "heading": "Different type of Health Plans?",
+   "intro": "- Platinum: covers 90% on average of your medical costs; you pay 10% - Gold: covers 80% on average of your medical costs; you pay 20% - Silver: covers 70% on average of your medical costs; you pay 30% - Bronze: covers 60% on average of your medical costs; you pay 40% - Catastrophic: Catastrophic policies pay after you have reached a very high deductible ($8,150 in 2020). Catastrophic plans must also cover the first three primary care visits and preventive care for free, even if you have not yet met your deductible.",
+   "items": []
+  }
+ ],
+ "medicare-insurance": [
+  {
+   "tab": "Basic Terms to Know",
+   "heading": "Medicare Advantage: Basic Terms to Know",
+   "intro": "",
+   "items": [
+    {
+     "term": "Claim",
+     "def": "A payment request submitted to insurance providers for services that you believe are covered."
+    },
+    {
+     "term": "Deductible",
+     "def": "The overall cost for health care services or prescriptions which must be paid before insurance plans will pay anything."
+    },
+    {
+     "term": "Premium",
+     "def": "The amount paid by the insured party to the insurance company."
+    }
+   ]
+  },
+  {
+   "tab": "Medicare Parts",
+   "heading": "Medicare Parts: Simplified",
+   "intro": "",
+   "items": [
+    {
+     "term": "Medicare Part A",
+     "def": ""
+    },
+    {
+     "term": "Inpatient care in a hospital, Skilled nursing facility care, Nursing home care (inpatient care in a skilled nursing facility that’s not custodial or long-term care), Hospice care, Home health care.",
+     "def": ""
+    },
+    {
+     "term": "Medicare Part B",
+     "def": "Helps covers physician services, outpatient hospital services, certain home health services, durable medical equipment, and certain other medical and health services not covered by Medicare Part A."
+    },
+    {
+     "term": "Medicare Part C",
+     "def": "A Medicare Advantage Plan (like an HMO or PPO) is another Medicare health plan choice you may have as part of Medicare. Medicare Advantage Plans, sometimes called “Part C” or “MA Plans,” are offered by private companies approved by Medicare."
+    },
+    {
+     "term": "Medicare Part D",
+     "def": "Helps covers prescription drug benefits."
+    }
+   ]
+  },
+  {
+   "tab": "Factors that Affect Plan Costs",
+   "heading": "Factors that Affect Medicare Advantage Plan Costs",
+   "intro": "Certain parts of your profile affect your Medicare Advantage Plan Costs more than others, and every insurance company has their own specific formula to determine your premiums.The following are the most heavily weighted factors used to determine Medicare Advantage Plan Costs:",
+   "items": [
+    {
+     "term": "Part A Premiums",
+     "def": "Original Medicare recipients do not pay any premiums if they are over 65 and: -Collect retirement benefits from Social Security or the Railroad Retirement Board. -Qualify for Social Security or Railroad benefits not yet claimed. -Employment with a Medicare-covered government agency."
+    },
+    {
+     "term": "Part B Premiums",
+     "def": "Medicare Part B is a premium that changes annually, determined by modified adjusted gross income and your tax filing status. However, it will be more if you reported above a certain level of modified adjusted gross income on your federal tax return two years ago."
+    },
+    {
+     "term": "Part C Premiums",
+     "def": "Premium will vary depending on the insurance company you pick."
+    },
+    {
+     "term": "Part D Premiums",
+     "def": "Premium will vary depending on the insurance company you pick."
+    }
+   ]
+  }
+ ],
+ "final-expense-insurance": [
+  {
+   "tab": "Benefits of Final Expense Insurance",
+   "heading": "Final Expense: Benefits",
+   "intro": "",
+   "items": [
+    {
+     "term": "Affordable & Consistent Premiums",
+     "def": "Final Expense insurance is normally affordable, and the premium will never increase."
+    },
+    {
+     "term": "Easy to Qualify",
+     "def": "Final Expense policies are available to applicants with poor health and even to poepl who have been denied life insurance."
+    },
+    {
+     "term": "Guaranteed Death Benefit",
+     "def": "Your death benefit will not decrease unless you borrow against your cash value. Your death benefit will remain the same as you pay your premium."
+    },
+    {
+     "term": "Tax-Free Death Benefit",
+     "def": "Your death benefit will be paid to your beneficiary tax-free and is usually paid immediately."
+    }
+   ]
+  },
+  {
+   "tab": "How Much Does Final Expense Cost?",
+   "heading": "How Much Does Final Expense Cost?",
+   "intro": "The answer will depend on your age, gender, health, and the coverage amount you want to purchase. The price of final expense insurance will also depend on where you live. Different states have different prices. For example, a 65-year-old woman seeking a $10,000 death benefit and no waiting period might pay around $41 monthly. For a guaranteed acceptance policy, you would pay about $51. A 65-year-old male seeking a $10,000 face amount and no waiting period may pay about $54 per month and $66 for guaranteed acceptance.",
+   "items": []
+  },
+  {
+   "tab": "What Can Benefits Be Used For?",
+   "heading": "What Can Benefits Be Used For?",
+   "intro": "Anything they want. An insured may have intended that it be used to pay for things like a funeral, flowers, medical bills, or nursing home costs. However, the money will belong to the beneficiary, who can use it for something else, such as credit card debt or a nest egg.",
+   "items": []
+  }
+ ],
+ "medicare": [
+  {
+   "tab": "Basic Terms to Know",
+   "heading": "Original Medicare Part A & B: Basic Terms to Know",
+   "intro": "",
+   "items": [
+    {
+     "term": "Claim",
+     "def": "A payment request submitted to the Medicare program or insurance providers for services received from an accepted healthcare provider."
+    },
+    {
+     "term": "Deductible",
+     "def": "The amount you must pay out-of-pocket for health care services or prescriptions before insurance plans begin cost-sharing."
+    },
+    {
+     "term": "Premium",
+     "def": "The monthly amount paid by an individual to maintain health insurance or program coverage."
+    }
+   ]
+  },
+  {
+   "tab": "Coverages",
+   "heading": "Coverage: Simplified",
+   "intro": "",
+   "items": [
+    {
+     "term": "Medicare Part A",
+     "def": "Inpatient care in a hospital, Skilled nursing facility care, Nursing home care, Hospice care, and Home health care."
+    },
+    {
+     "term": "Medicare Part B",
+     "def": "Helps covers physician services, outpatient hospital services, certain home health services, durable medical equipment, and certain other medical and health services not covered by Medicare Part A."
+    },
+    {
+     "term": "Medicare Part C",
+     "def": "A Medicare Advantage Plan (like an HMO or PPO) is a health plan choice option available to individuals enrolled in Original Medicare Part A & B, offered by private insurance companies."
+    },
+    {
+     "term": "Medicare Part D",
+     "def": "Helps cover prescription drug benefits."
+    }
+   ]
+  },
+  {
+   "tab": "Factors that Affect Rates",
+   "heading": "Factors that Affect: Rates",
+   "intro": "Certain profile variables affect insurance rates, and individual companies utilize their own formulas to calculate plan premiums.",
+   "items": [
+    {
+     "term": "Part A Premiums (According to Medicare.gov)",
+     "def": "Medicare Part A recipients do not pay any premiums if they are over 65 and meet standard Social Security tax history quarters."
+    },
+    {
+     "term": "Part B Premiums",
+     "def": "Medicare Part B premiums change annually, determined by modified adjusted gross income and federal tax filing status from two years prior."
+    },
+    {
+     "term": "Part C Premiums",
+     "def": "Plan premiums vary depending on the private insurance carrier selected"
+    },
+    {
+     "term": "Part D Premiums",
+     "def": "Plan premiums vary depending on the private insurance carrier selected"
+    }
+   ]
+  }
+ ]
+}

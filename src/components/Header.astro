@@ -1,0 +1,220 @@
+---
+import Logo from "./Logo.astro";
+import Icon from "./Icon.astro";
+import { products } from "../data/products";
+
+const path = Astro.url.pathname.replace(/\/$/, "");
+
+// `compliance` (Medicare pages) matches the old site's header: the five product
+// links, the page's phone number and "TTY: 711", with no Guides link or quote button.
+interface Props {
+  compliance?: boolean;
+  phone?: string;
+  phoneDisplay?: string;
+}
+const { compliance = false, phone, phoneDisplay } = Astro.props;
+---
+
+<header class="site-header">
+  <div class="wrap bar">
+    <a href="/" class="brand" aria-label="Insurance Purse home"><Logo /></a>
+
+    <nav aria-label="Insurance types">
+      <ul>
+        {
+          products.map((p) => (
+            <li>
+              <a href={`/${p.slug}`} aria-current={path === `/${p.slug}` ? "page" : undefined}>
+                {p.name}
+              </a>
+            </li>
+          ))
+        }
+        {!compliance && <li><a href="/guides" aria-current={path.startsWith("/guides") || path.startsWith("/post") ? "page" : undefined}>Guides</a></li>}
+      </ul>
+    </nav>
+
+    {
+      compliance ? (
+        <span class="header-cta header-call">
+          <a class="btn btn-dark" href={`tel:+1${phone}`}>
+            <Icon name="phone" /> {phoneDisplay}
+          </a>
+          <a class="tty" href="tel:711">TTY: 711</a>
+        </span>
+      ) : (
+        <a class="btn btn-dark header-cta" href="/#quote">Get quotes</a>
+      )
+    }
+
+    <button class="menu-toggle" aria-expanded="false" aria-controls="mobile-menu">
+      <Icon name="menu" />
+      <span class="visually-hidden">Menu</span>
+    </button>
+  </div>
+
+  <div id="mobile-menu" class="mobile-menu" hidden>
+    <ul class="wrap">
+      {
+        products.map((p) => (
+          <li>
+            <a href={`/${p.slug}`}>
+              <Icon name={p.icon} size={20} />
+              {compliance ? p.name : p.title}
+            </a>
+          </li>
+        ))
+      }
+      {!compliance && <li><a href="/guides"><Icon name="book" size={20} />Guides</a></li>}
+    </ul>
+  </div>
+</header>
+
+<script>
+  const toggle = document.querySelector<HTMLButtonElement>(".menu-toggle");
+  const menu = document.getElementById("mobile-menu");
+  toggle?.addEventListener("click", () => {
+    const open = toggle.getAttribute("aria-expanded") === "true";
+    toggle.setAttribute("aria-expanded", String(!open));
+    if (menu) menu.hidden = open;
+  });
+</script>
+
+<style>
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: rgb(255 255 255 / 94%);
+    backdrop-filter: saturate(1.4) blur(12px);
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .bar {
+    display: flex;
+    align-items: center;
+    gap: 28px;
+    min-height: 72px;
+  }
+
+  .brand {
+    text-decoration: none;
+    display: flex;
+  }
+
+  nav {
+    margin-left: auto;
+  }
+
+  nav ul {
+    display: flex;
+    gap: 26px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  nav a {
+    font-family: var(--sans);
+    font-size: 0.95rem;
+    font-weight: 500;
+    color: var(--ink);
+    text-decoration: none;
+    white-space: nowrap;
+  }
+
+  nav a:hover,
+  nav a[aria-current="page"] {
+    color: var(--orange-deep);
+  }
+
+  .header-cta {
+    min-height: 44px;
+    padding-inline: 22px;
+  }
+
+  .header-call {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 0;
+  }
+
+  .header-call .btn {
+    min-height: 44px;
+    padding-inline: 20px;
+    white-space: nowrap;
+  }
+
+  .header-call .tty {
+    font: 600 0.9rem var(--sans);
+    color: var(--ink-soft);
+    white-space: nowrap;
+  }
+
+  .menu-toggle {
+    display: none;
+    margin-left: auto;
+    width: 44px;
+    height: 44px;
+    border: 1px solid var(--rule);
+    border-radius: var(--r-pill);
+    background: var(--paper);
+    color: var(--ink);
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+  }
+
+  .mobile-menu {
+    border-top: 1px solid var(--rule);
+    background: var(--paper);
+  }
+
+  .mobile-menu ul {
+    list-style: none;
+    margin: 0;
+    padding-block: 8px 16px;
+  }
+
+  .mobile-menu a {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 13px 0;
+    border-bottom: 1px solid var(--rule);
+    font-family: var(--sans);
+    font-weight: 500;
+    color: var(--ink);
+    text-decoration: none;
+  }
+
+  .mobile-menu :global(svg) {
+    color: var(--orange-deep);
+  }
+
+  @media (max-width: 1060px) {
+    nav {
+      display: none;
+    }
+
+    .header-cta {
+      margin-left: auto;
+    }
+
+    .menu-toggle {
+      display: inline-flex;
+      margin-left: 0;
+    }
+  }
+
+  @media (max-width: 460px) {
+    .header-cta {
+      display: none;
+    }
+
+    .menu-toggle {
+      margin-left: auto;
+    }
+  }
+</style>

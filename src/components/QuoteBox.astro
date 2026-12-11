@@ -1,0 +1,204 @@
+---
+import Icon from "./Icon.astro";
+import { products, formUrl } from "../data/products";
+
+// Zip + insurance type, submitted as GET to the platform's form for that type,
+// exactly like the old homepage form (/<type>/form?zip=12345).
+interface Props {
+  selected?: string; // product slug; omit to show the type picker
+  id?: string;
+}
+
+const { selected, id = "quote" } = Astro.props;
+const start = selected ?? products[0].slug;
+const current = products.find((p) => p.slug === start)!;
+---
+
+<form class="quote-box" id={id} method="get" action={formUrl(start)} data-quote-box>
+  <div class="fields" class:list={[{ single: !!selected }]}>
+    <label class="field">
+      <span class="label">Zip code</span>
+      <span class="input-wrap">
+        <Icon name="pin" size={18} />
+        <input
+          name="zip"
+          inputmode="numeric"
+          autocomplete="postal-code"
+          pattern="[0-9]{5}"
+          maxlength="5"
+          placeholder="e.g. 91101"
+          required
+        />
+      </span>
+    </label>
+
+    {
+      !selected && (
+        <label class="field">
+          <span class="label">Insurance type</span>
+          <span class="input-wrap select">
+            <select data-type aria-label="Insurance type">
+              {products.map((p) => (
+                <option
+                  value={p.slug}
+                  data-action={formUrl(p.slug)}
+                  data-phone={p.phone}
+                  data-display={p.phoneDisplay}
+                  data-name={p.name}
+                >
+                  {p.name}
+                </option>
+              ))}
+            </select>
+            <Icon name="chevron" size={18} />
+          </span>
+        </label>
+      )
+    }
+
+    <button class="btn btn-dark submit" type="submit">
+      Compare quotes
+      <Icon name="arrow" />
+    </button>
+  </div>
+
+  <p class="note">
+    Free, no obligation.{" "}
+    {
+      !selected && (
+        <>
+          Prefer to talk? Call{" "}
+          <a href={`tel:+1${current.phone}`} data-call-link>{current.phoneDisplay}</a><span data-call-suffix>.</span>
+        </>
+      )
+    }
+  </p>
+</form>
+
+<script>
+  document.querySelectorAll<HTMLFormElement>("[data-quote-box]").forEach((form) => {
+    const select = form.querySelector<HTMLSelectElement>("[data-type]");
+    const call = form.querySelector<HTMLAnchorElement>("[data-call-link]");
+    if (!select) return;
+    const sync = () => {
+      const o = select.selectedOptions[0];
+      form.action = o.dataset.action!;
+      if (call) {
+        call.href = `tel:+1${o.dataset.phone}`;
+        call.textContent = o.dataset.display!;
+        const suffix = form.querySelector("[data-call-suffix]");
+        if (suffix) suffix.textContent = o.value === "medicare-insurance" ? " (TTY 711)." : ".";
+      }
+      document.dispatchEvent(
+        new CustomEvent("product-picked", {
+          detail: { name: o.dataset.name, phone: o.dataset.phone, display: o.dataset.display },
+        }),
+      );
+    };
+    select.addEventListener("change", sync);
+    // Pre-select from links like /?type=home-insurance#quote
+    const want = new URLSearchParams(location.search).get("type");
+    if (want && [...select.options].some((o) => o.value === want)) {
+      select.value = want;
+      sync();
+    }
+  });
+</script>
+
+<style>
+  .quote-box {
+    background: var(--paper);
+    border: 1px solid var(--rule);
+    border-radius: var(--r-lg);
+    padding: 22px;
+    box-shadow: var(--shadow);
+  }
+
+  .fields {
+    display: grid;
+    grid-template-columns: 1fr 1.15fr auto;
+    gap: 12px;
+    align-items: end;
+  }
+
+  .fields.single {
+    grid-template-columns: 1fr auto;
+  }
+
+  .label {
+    display: block;
+    margin: 0 0 6px 4px;
+    font-family: var(--sans);
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+  }
+
+  .input-wrap {
+    position: relative;
+    display: flex;
+    align-items: center;
+  }
+
+  .input-wrap :global(svg) {
+    position: absolute;
+    left: 16px;
+    color: var(--ink-faint);
+    pointer-events: none;
+  }
+
+  .input-wrap.select :global(svg) {
+    left: auto;
+    right: 16px;
+  }
+
+  input,
+  select {
+    width: 100%;
+    min-height: 52px;
+    border: 1.5px solid var(--rule);
+    border-radius: var(--r-pill);
+    background: var(--panel);
+    font: 500 1rem var(--body);
+    color: var(--ink);
+    padding: 0 18px 0 44px;
+    appearance: none;
+  }
+
+  select {
+    padding: 0 44px 0 20px;
+    cursor: pointer;
+  }
+
+  input:focus,
+  select:focus {
+    outline: none;
+    border-color: var(--ink);
+    background: var(--paper);
+  }
+
+  .note {
+    margin: 14px 4px 0;
+    font-size: 0.9rem;
+    color: var(--ink-faint);
+  }
+
+  .note a {
+    color: var(--ink);
+    font-weight: 600;
+    white-space: nowrap;
+  }
+
+  @media (max-width: 720px) {
+    .fields,
+    .fields.single {
+      grid-template-columns: 1fr;
+    }
+
+    .submit {
+      width: 100%;
+    }
+  }
+</style>

@@ -1,0 +1,31 @@
+---
+// Insurance Purse brand lockup (the "ip" tile + wordmark + "A non-government
+// website"), from the brand files in public/brand/. `invert` uses the version
+// with white text for dark backgrounds.
+interface Props {
+  invert?: boolean;
+}
+const { invert = false } = Astro.props;
+---
+
+<img
+  class="logo"
+  src={invert ? "/brand/logo-white.webp" : "/brand/logo.webp"}
+  alt="Insurance Purse: a non-government website"
+  width="634"
+  height="200"
+/>
+
+<style>
+  .logo {
+    display: block;
+    height: 54px;
+    width: auto;
+  }
+
+  @media (max-width: 460px) {
+    .logo {
+      height: 46px;
+    }
+  }
+</style>

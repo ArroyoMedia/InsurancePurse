@@ -1,0 +1,184 @@
+---
+import type { GlossarySection } from "../data/products";
+
+// Tabs on wide screens; without JS every panel simply shows in order.
+interface Props {
+  sections: GlossarySection[];
+  id: string;
+}
+const { sections, id } = Astro.props;
+---
+
+<div class="glossary" data-tabs>
+  <div class="tabs" role="tablist" hidden>
+    {
+      sections.map((s, i) => (
+        <button
+          role="tab"
+          id={`${id}-tab-${i}`}
+          aria-controls={`${id}-panel-${i}`}
+          aria-selected={i === 0 ? "true" : "false"}
+          tabindex={i === 0 ? 0 : -1}
+        >
+          {s.tab}
+        </button>
+      ))
+    }
+  </div>
+
+  {
+    sections.map((s, i) => (
+      <section class="panel-body" role="tabpanel" id={`${id}-panel-${i}`} aria-labelledby={`${id}-tab-${i}`}>
+        <h3 class:list={["panel-title", { shown: s.heading }]}>
+          {s.heading ? (
+            <>
+              {s.heading[0]} <strong>{s.heading[1]}</strong>
+            </>
+          ) : (
+            s.tab
+          )}
+        </h3>
+        {s.intro && <p class="intro">{s.intro}</p>}
+        {s.items && (
+          <dl>
+            {s.items.map((t, j) => (
+              <div class="term">
+                <dt>{t.term}</dt>
+                <dd>
+                  {t.def}
+                  {j === 0 && s.list && (
+                    <ul class:list={{ plain: s.plainList }}>
+                      {s.list.map((l) => (
+                        <li>{l}</li>
+                      ))}
+                    </ul>
+                  )}
+                </dd>
+              </div>
+            ))}
+          </dl>
+        )}
+      </section>
+    ))
+  }
+</div>
+
+<script>
+  document.querySelectorAll<HTMLElement>("[data-tabs]").forEach((root) => {
+    const list = root.querySelector<HTMLElement>("[role=tablist]")!;
+    const tabs = [...root.querySelectorAll<HTMLButtonElement>("[role=tab]")];
+    const panels = [...root.querySelectorAll<HTMLElement>("[role=tabpanel]")];
+    list.hidden = false;
+    root.classList.add("js");
+    const show = (i: number, focus = false) => {
+      tabs.forEach((t, j) => {
+        t.setAttribute("aria-selected", String(i === j));
+        t.tabIndex = i === j ? 0 : -1;
+        panels[j].hidden = i !== j;
+      });
+      if (focus) tabs[i].focus();
+    };
+    tabs.forEach((t, i) => {
+      t.addEventListener("click", () => show(i));
+      t.addEventListener("keydown", (e) => {
+        if (e.key === "ArrowRight") show((i + 1) % tabs.length, true);
+        if (e.key === "ArrowLeft") show((i - 1 + tabs.length) % tabs.length, true);
+      });
+    });
+    show(0);
+  });
+</script>
+
+<style>
+  .tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 28px;
+  }
+
+  [role="tab"] {
+    min-height: 44px;
+    padding: 0 20px;
+    border-radius: var(--r-pill);
+    border: 1.5px solid var(--rule);
+    background: var(--paper);
+    font: 600 0.95rem var(--sans);
+    color: var(--ink);
+    cursor: pointer;
+  }
+
+  [role="tab"][aria-selected="true"] {
+    background: var(--ink);
+    border-color: var(--ink);
+    color: #fff;
+  }
+
+  .panel-body + .panel-body {
+    margin-top: 40px;
+  }
+
+  .js .panel-body + .panel-body {
+    margin-top: 0;
+  }
+
+  .panel-title.shown {
+    margin: 0 0 8px;
+    font: 500 1.35rem/1.25 var(--sans);
+    letter-spacing: -0.01em;
+  }
+
+  .panel-title.shown strong {
+    font-weight: 700;
+  }
+
+  .js .panel-title:not(.shown) {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+  }
+
+  .intro {
+    max-width: 46em;
+  }
+
+  dl {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0 40px;
+    margin: 0;
+  }
+
+  .term {
+    padding: 22px 0;
+    border-top: 1px solid var(--ink);
+  }
+
+  dt {
+    font: 650 1.12rem var(--sans);
+    color: var(--ink);
+    margin-bottom: 6px;
+  }
+
+  dd {
+    margin: 0;
+  }
+
+  dd ul {
+    margin: 8px 0 0;
+    padding-left: 1.2em;
+  }
+
+  dd ul.plain {
+    list-style: none;
+    padding-left: 0;
+  }
+
+  @media (max-width: 720px) {
+    dl {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

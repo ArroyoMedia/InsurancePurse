@@ -1,0 +1,218 @@
+---
+import Base from "../layouts/Base.astro";
+import QuoteBox from "../components/QuoteBox.astro";
+import Glossary from "../components/Glossary.astro";
+import PostCard from "../components/PostCard.astro";
+import CtaBand from "../components/CtaBand.astro";
+import Icon from "../components/Icon.astro";
+import { products, type Product } from "../data/products";
+import posts from "../data/posts";
+
+export function getStaticPaths() {
+  return products
+    .filter((p) => p.slug !== "medicare-insurance") // has its own page with approved copy
+    .map((p) => ({ params: { product: p.slug }, props: { p } }));
+}
+
+const { p } = Astro.props as { p: Product };
+const related = p.postTopic ? posts.filter((x) => x.topic === p.postTopic).slice(0, 3) : [];
+const lower = p.title.toLowerCase();
+const photoDir = p.slug.replace(/-insurance$/, "");
+const src = (name: string) => ({
+  src: `/images/${photoDir}/${name}-1100.webp`,
+  srcset: `/images/${photoDir}/${name}-640.webp 640w, /images/${photoDir}/${name}-1100.webp 1100w`,
+});
+const { hero, basics } = p.photos ?? {};
+---
+
+<Base
+  title={`Compare ${p.title.replace(/\b\w/g, (c) => c.toUpperCase())} Quotes | Insurance Purse`}
+  description={`${p.heroText.split(".")[0]}. Compare ${lower} quotes for free, or call ${p.phoneDisplay}.`}
+  phone={p.phone}
+  phoneDisplay={p.phoneDisplay}
+  productName={p.title}
+>
+  <section class="hero">
+    <div class:list={["wrap", { split: hero }]}>
+      <div>
+      <span class="eyebrow"><Icon name={p.icon} size={18} /> {p.title}</span>
+      <h1>Compare <span class="hl">{lower}</span> quotes.</h1>
+      <p class="lede">{p.heroText}</p>
+      <div class="box"><QuoteBox selected={p.slug} /></div>
+      <a class="call" href={`tel:+1${p.phone}`}>
+        <span class="call-icon"><Icon name="phone-call" size={22} /></span>
+        <span>
+          <small>Rather talk it through? Call us free</small>
+          <strong>{p.phoneDisplay}</strong>
+        </span>
+      </a>
+      </div>
+      {
+        hero && (
+          <img
+            class="photo hero-photo"
+            {...src(hero.name)}
+            sizes="(max-width: 1000px) 92vw, 520px"
+            width="1100"
+            height="734"
+            alt={hero.alt}
+            style={hero.focus && `object-position: ${hero.focus}`}
+            fetchpriority="high"
+          />
+        )
+      }
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class:list={["basics-head", { split: basics }]}>
+        <div>
+          <span class="eyebrow">{p.title} 101</span>
+          <h2>Know the basics before you compare.</h2>
+        </div>
+        {
+          basics && (
+            <img
+              class="photo"
+              {...src(basics.name)}
+              sizes="(max-width: 1000px) 92vw, 480px"
+              width="1100"
+              height="734"
+              alt={basics.alt}
+              loading="lazy"
+              style={basics.focus && `object-position: ${basics.focus}`}
+            />
+          )
+        }
+      </div>
+      <div class="glossary"><Glossary sections={p.glossary} id={p.slug} /></div>
+    </div>
+  </section>
+
+  {
+    related.length > 0 && (
+      <section class="section panel">
+        <div class="wrap">
+          <span class="eyebrow">{p.title} guides</span>
+          <h2>Read up before you buy.</h2>
+          <div class="posts">
+            {related.map((x) => (
+              <PostCard post={x} />
+            ))}
+          </div>
+        </div>
+      </section>
+    )
+  }
+
+  <CtaBand href="#quote" phone={p.phone} phoneDisplay={p.phoneDisplay} />
+</Base>
+
+<style>
+  .hero {
+    background: var(--panel);
+    padding-block: clamp(48px, 7vw, 96px);
+  }
+
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .eyebrow :global(svg) {
+    color: var(--orange-deep);
+  }
+
+  .lede {
+    margin-bottom: 32px;
+  }
+
+  .box {
+    max-width: 640px;
+  }
+
+  .call {
+    display: inline-flex;
+    align-items: center;
+    gap: 14px;
+    margin-top: 28px;
+    color: var(--ink);
+    text-decoration: none;
+  }
+
+  .call-icon {
+    width: 48px;
+    height: 48px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: var(--orange-deep);
+    color: #fff;
+  }
+
+  .call span {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.25;
+  }
+
+  .call small {
+    font-size: 0.88rem;
+    color: var(--ink-soft);
+  }
+
+  .call strong {
+    font: 650 1.4rem var(--sans);
+    letter-spacing: -0.01em;
+  }
+
+  .glossary {
+    margin-top: 36px;
+  }
+
+  .split {
+    display: grid;
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+    gap: 56px;
+    align-items: center;
+  }
+
+  .photo {
+    display: block;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    border-radius: var(--r-lg);
+  }
+
+  .hero-photo {
+    aspect-ratio: 4 / 5;
+    max-height: 600px;
+  }
+
+  @media (max-width: 1000px) {
+    .split {
+      grid-template-columns: 1fr;
+      gap: 32px;
+    }
+
+    .hero-photo {
+      aspect-ratio: 4 / 3;
+    }
+  }
+
+  .posts {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+    margin-top: 36px;
+  }
+
+  @media (max-width: 900px) {
+    .posts {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

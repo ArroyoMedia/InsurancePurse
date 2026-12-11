@@ -1,0 +1,96 @@
+---
+import "../styles/global.css";
+import Header from "../components/Header.astro";
+import Footer from "../components/Footer.astro";
+import CallBar from "../components/CallBar.astro";
+
+interface Props {
+  title: string;
+  description: string;
+  phone?: string;
+  phoneDisplay?: string;
+  productName?: string;
+  tty?: boolean;
+  noindex?: boolean;
+  image?: string;
+  schema?: object[];
+}
+
+const { title, description, phone, phoneDisplay, productName, tty, noindex, image = "/og-image.png", schema = [] } =
+  Astro.props;
+// Clean URL for every page: "/" for the homepage, no ".html", no trailing slash.
+const cleanPath = Astro.url.pathname.replace(/(^|\/)index\.html$/, "/").replace(/\.html$/, "").replace(/(.)\/$/, "$1");
+const canonical = new URL(cleanPath || "/", Astro.site);
+const shareImage = new URL(image, Astro.site);
+const GTM = "GTM-MMV638R7";
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Insurance Purse" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={shareImage} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#0b2a5b" />
+    <link rel="icon" href="/favicon-48.png" type="image/png" sizes="48x48" />
+    <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <!-- Kept from the old site: AdSense ownership and Impact affiliate verification -->
+    <meta name="google-adsense-account" content="ca-pub-2381656189313691" />
+    <meta name="impact-site-verification" content="26a9d30d-2055-4a99-a935-24b81c761a1e" />
+    <script is:inline define:vars={{ GTM }}>
+      (function (w, d, s, l, i) {
+        w[l] = w[l] || [];
+        w[l].push({ "gtm.start": new Date().getTime(), event: "gtm.js" });
+        var f = d.getElementsByTagName(s)[0],
+          j = d.createElement(s);
+        j.async = true;
+        j.src = "https://www.googletagmanager.com/gtm.js?id=" + i;
+        f.parentNode.insertBefore(j, f);
+      })(window, document, "script", "dataLayer", GTM);
+    </script>
+    {schema.map((s) => <script type="application/ld+json" set:html={JSON.stringify(s)} />)}
+  </head>
+  <body>
+    <noscript
+      ><iframe
+        src={`https://www.googletagmanager.com/ns.html?id=${GTM}`}
+        height="0"
+        width="0"
+        style="display:none;visibility:hidden"></iframe></noscript
+    >
+    <a class="skip" href="#main">Skip to content</a>
+    <Header compliance={tty} phone={phone} phoneDisplay={phoneDisplay} />
+    <main id="main">
+      <slot />
+    </main>
+    <Footer compliance={tty} />
+    <CallBar phone={phone} phoneDisplay={phoneDisplay} name={productName} tty={tty} />
+  </body>
+</html>
+
+<style>
+  .skip {
+    position: absolute;
+    left: 12px;
+    top: -60px;
+    z-index: 100;
+    padding: 10px 16px;
+    border-radius: 10px;
+    background: var(--ink);
+    color: #fff;
+  }
+
+  .skip:focus {
+    top: 12px;
+  }
+</style>

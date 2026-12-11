@@ -1,0 +1,44 @@
+---
+import Base from "./Base.astro";
+interface Props {
+  doc: { title: string; html: string };
+  description: string;
+}
+const { doc, description } = Astro.props;
+---
+
+<Base title={`${doc.title} | Insurance Purse`} description={description}>
+  <section class="hero">
+    <div class="wrap narrow">
+      <span class="eyebrow">Legal</span>
+      <h1>{doc.title}</h1>
+    </div>
+  </section>
+  <div class="wrap narrow body">
+    <div class="prose" set:html={doc.html} />
+  </div>
+</Base>
+
+<style>
+  .narrow {
+    max-width: calc(780px + var(--gut) * 2);
+  }
+
+  .hero {
+    background: var(--panel);
+    padding-block: clamp(40px, 6vw, 72px);
+  }
+
+  h1 {
+    font-size: clamp(2.1rem, 4.6vw, 3.3rem);
+    margin: 0;
+  }
+
+  .body {
+    padding-block: 48px 80px;
+  }
+
+  .prose {
+    font-size: 0.98rem;
+  }
+</style>

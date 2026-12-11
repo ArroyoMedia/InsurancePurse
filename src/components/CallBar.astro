@@ -1,0 +1,91 @@
+---
+import Icon from "./Icon.astro";
+
+// Sticky bottom bar on phones. On product pages it shows that line's number;
+// elsewhere it follows the type picked in the quote box. Medicare pages (tty)
+// show only wording from their approved copy: the number and "TTY: 711".
+interface Props {
+  phone?: string;
+  phoneDisplay?: string;
+  name?: string;
+  tty?: boolean;
+}
+const { phone, phoneDisplay, name, tty } = Astro.props;
+---
+
+<div class="call-bar" role="region" aria-label="Call us">
+  {
+    phone ? (
+      <a class="btn btn-orange" href={`tel:+1${phone}`}>
+        <Icon name="phone-call" />
+        <span>
+          {tty ? phoneDisplay : `Call ${phoneDisplay}`}
+          <small>{tty ? "TTY: 711" : `${name} · Free to call`}</small>
+        </span>
+      </a>
+    ) : (
+      <a class="btn btn-orange" href="/#quote" data-follow-picker>
+        <Icon name="phone-call" />
+        <span>
+          <span class="main">Compare quotes</span>
+          <small>Pick an insurance type to call</small>
+        </span>
+      </a>
+    )
+  }
+</div>
+
+<script>
+  type Picked = { name: string; phone: string; display: string };
+  const link = document.querySelector<HTMLAnchorElement>(".call-bar [data-follow-picker]");
+  document.addEventListener("product-picked", (e) => {
+    const o = (e as CustomEvent<Picked>).detail;
+    if (!link || !o) return;
+    link.href = `tel:+1${o.phone}`;
+    link.querySelector(".main")!.textContent = `Call ${o.display}`;
+    link.querySelector("small")!.textContent = `${o.name} · Free to call`;
+  });
+</script>
+
+<style>
+  .call-bar {
+    display: none;
+  }
+
+  @media (max-width: 720px) {
+    .call-bar {
+      display: block;
+      position: fixed;
+      inset: auto 0 0;
+      z-index: 60;
+      padding: 10px 16px calc(10px + env(safe-area-inset-bottom));
+      background: rgb(255 255 255 / 94%);
+      backdrop-filter: blur(10px);
+      border-top: 1px solid var(--rule);
+    }
+
+    .call-bar .btn {
+      width: 100%;
+      min-height: 56px;
+    }
+
+    .call-bar span {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 3px;
+      line-height: 1.1;
+    }
+
+    small {
+      font-family: var(--body);
+      font-weight: 500;
+      font-size: 0.78rem;
+      opacity: 0.88;
+    }
+
+    :global(body) {
+      padding-bottom: 84px;
+    }
+  }
+</style>

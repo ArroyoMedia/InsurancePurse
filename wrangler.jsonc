@@ -1,0 +1,23 @@
+// Cloudflare Worker for insurancepurse.com: static Astro pages + pass-through to
+// the lead platform. Deploy: npm run build && npx wrangler deploy
+{
+  "name": "insurancepurse",
+  "main": "worker/index.ts",
+  "compatibility_date": "2026-10-01",
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS",
+    // The Worker decides every request: ours (static-paths.json) or the platform's.
+    "run_worker_first": true
+  },
+  // Routes (not Custom Domains) keep the existing proxied DNS records, so
+  // fetch(request) in the Worker still reaches the platform origin.
+  // Live since 2026-12-11. Rollback: comment these routes out and deploy again.
+  "routes": [
+    { "pattern": "insurancepurse.com/*", "zone_name": "insurancepurse.com" },
+    { "pattern": "www.insurancepurse.com/*", "zone_name": "insurancepurse.com" },
+    { "pattern": "blog.insurancepurse.com/*", "zone_name": "insurancepurse.com" }
+  ],
+  "workers_dev": true,
+  "observability": { "enabled": true }
+}

@@ -1,0 +1,178 @@
+---
+import Logo from "./Logo.astro";
+import { products, platformUrl } from "../data/products";
+const year = new Date().getFullYear();
+// Legal labels match the old site word for word. `compliance` (Medicare pages)
+// renders the old site's simple footer instead: one row of legal links and the
+// copyright, with no logo, blurb or links to other pages.
+interface Props {
+  compliance?: boolean;
+}
+const { compliance = false } = Astro.props;
+---
+
+{
+  compliance ? (
+    <footer class="site-footer simple">
+      <div class="wrap">
+        <ul>
+          <li><a href="/privacy-policy">Privacy Policy</a></li>
+          <li><a href="/terms-and-conditions">Terms &amp; Conditions</a></li>
+          <li><a href={platformUrl("/unsubscribe")}>Unsubscribe</a></li>
+          <li><a href="/guides">Blog</a></li>
+          <li>
+            <span>CA Consumers:</span> <a href="/ca-privacy-policy">Privacy Policy</a>
+          </li>
+          <li><a href={platformUrl("/opt-out")}>Do not sell my information</a></li>
+        </ul>
+        <p>© Insurance Purse, {year}</p>
+      </div>
+    </footer>
+  ) : (
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="top">
+      <div class="about">
+        <Logo invert />
+        <p>
+          Insurance Purse is a free comparison service. Tell us what you need and we'll connect you with
+          insurance companies and agents who can quote it.
+        </p>
+      </div>
+
+      <div class="col">
+        <h2>Insurance</h2>
+        <ul>
+          {products.map((p) => <li><a href={`/${p.slug}`}>{p.title}</a></li>)}
+        </ul>
+      </div>
+
+      <div class="col">
+        <h2>Learn</h2>
+        <ul>
+          <li><a href="/guides">Blog</a></li>
+          <li><a href="/medicare">Medicare basics</a></li>
+        </ul>
+      </div>
+
+      <div class="col">
+        <h2>Legal</h2>
+        <ul>
+          <li><a href="/privacy-policy">Privacy Policy</a></li>
+          <li><a href="/terms-and-conditions">Terms & Conditions</a></li>
+          <li>CA Consumers: <a href="/ca-privacy-policy">Privacy Policy</a></li>
+          <li><a href={platformUrl("/opt-out")}>Do not sell my information</a></li>
+          <li><a href={platformUrl("/unsubscribe")}>Unsubscribe</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="bottom">
+      <p>
+        © Insurance Purse, {year}. Operated by <a href="https://arroyomedia.com">Arroyo Media</a>, 530 S Lake Ave
+        #250, Pasadena, CA 91101.
+      </p>
+    </div>
+  </div>
+</footer>
+  )
+}
+
+<style>
+  .simple {
+    padding: 32px 0;
+  }
+
+  .simple ul {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px 24px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .simple p {
+    margin: 16px 0 0;
+    text-align: center;
+    font-size: 0.86rem;
+  }
+
+  .site-footer {
+    background: var(--ink);
+    color: rgb(255 255 255 / 72%);
+    padding: 64px 0 32px;
+    font-size: 0.94rem;
+  }
+
+  .top {
+    display: grid;
+    grid-template-columns: 1.6fr 1fr 1fr 1.2fr;
+    gap: 40px;
+    padding-bottom: 40px;
+    border-bottom: 1px solid rgb(255 255 255 / 14%);
+  }
+
+  .about p {
+    margin-top: 18px;
+    max-width: 30em;
+  }
+
+  h2 {
+    font-size: 0.8rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: #fff;
+    margin-bottom: 14px;
+  }
+
+  ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  li {
+    margin-bottom: 8px;
+  }
+
+  a {
+    color: rgb(255 255 255 / 82%);
+    text-decoration: none;
+  }
+
+  a:hover {
+    color: var(--orange);
+  }
+
+  .bottom {
+    padding-top: 24px;
+    font-size: 0.84rem;
+    color: rgb(255 255 255 / 58%);
+  }
+
+  .bottom p {
+    margin-bottom: 8px;
+  }
+
+  .bottom a {
+    text-decoration: underline;
+  }
+
+  @media (max-width: 900px) {
+    .top {
+      grid-template-columns: 1fr 1fr;
+    }
+
+    .about {
+      grid-column: 1 / -1;
+    }
+  }
+
+  @media (max-width: 480px) {
+    .top {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

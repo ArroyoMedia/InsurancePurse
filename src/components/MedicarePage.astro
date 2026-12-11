@@ -1,0 +1,333 @@
+---
+import Base from "../layouts/Base.astro";
+import Glossary from "./Glossary.astro";
+import Icon from "./Icon.astro";
+import { formUrl } from "../data/products";
+import type { MedicarePage } from "../data/medicare";
+
+// Layout only: every sentence comes from data/medicare.ts, unchanged from the old pages.
+interface Props {
+  page: MedicarePage;
+}
+const { page: m } = Astro.props;
+---
+
+<Base
+  title={m.metaTitle}
+  description={m.metaDescription}
+  phone={m.phone}
+  phoneDisplay={m.phoneDisplay}
+  productName="Medicare Advantage"
+  tty
+>
+  <section class="hero">
+    <div class="wrap grid">
+      <div>
+        <h1>{m.headingLead} <span class="hl">{m.headingHl}</span> {m.headingTail}</h1>
+        <p class="lede">{m.intro}</p>
+
+        <form class="zip" method="get" action={formUrl(m.formSlug)} id="quote">
+          <label>
+            <span class="visually-hidden">{m.zipPlaceholder}</span>
+            <Icon name="pin" size={18} />
+            <input
+              name="zip"
+              inputmode="numeric"
+              autocomplete="postal-code"
+              pattern="[0-9]{5}"
+              maxlength="5"
+              placeholder={m.zipPlaceholder}
+              required
+            />
+          </label>
+          <button class="btn btn-dark" type="submit">{m.submitLabel}</button>
+        </form>
+
+        <div class="call">
+          {m.topLine !== m.hours && <p class="call-line">{m.topLine}</p>}
+          <a class="number" href={`tel:+1${m.phone}`}>
+            <Icon name="phone-call" size={26} />
+            {m.phoneDisplay}
+          </a>
+          <a class="tty" href="tel:711">TTY: 711</a>
+          <p class="hours"><Icon name="clock" size={16} /> {m.hours}</p>
+          {
+            m.callCta && (
+              <p class="cta">
+                <a class="btn btn-orange" href={`tel:+1${m.phone}`}>
+                  <Icon name="phone" /> {m.callCta.label}
+                </a>
+                <a class="tty" href="tel:711">{m.callCta.tty}</a>
+              </p>
+            )
+          }
+        </div>
+      </div>
+
+      <div class="visual">
+        <img
+          class="photo"
+          src="/images/medicare/couple-1000.webp"
+          srcset="/images/medicare/couple-640.webp 640w, /images/medicare/couple-1000.webp 1000w"
+          sizes="(max-width: 900px) 92vw, 440px"
+          width="1000"
+          height="1226"
+          alt="Smiling older couple standing together on a beach at sunset"
+          fetchpriority="high"
+        />
+      </div>
+    </div>
+    {m.carriers && <p class="wrap carriers">{m.carriers}</p>}
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <h2>{m.twoColumn.title}</h2>
+      <div class="two-col">
+        {
+          m.twoColumn.items.map((c) => (
+            <div>
+              <h3>{c.heading}</h3>
+              <p>{c.text}</p>
+            </div>
+          ))
+        }
+      </div>
+      <div class="glossary"><Glossary sections={m.glossary} id={m.formSlug} /></div>
+    </div>
+  </section>
+
+  <section class="section panel">
+    <div class="wrap">
+      <h2>{m.enrollmentTitle}</h2>
+      <div class="enroll">
+        {
+          m.enrollment.map((e) => (
+            <div>
+              <h3>{e.term}</h3>
+              <p>{e.def}</p>
+            </div>
+          ))
+        }
+      </div>
+      {
+        m.enrollmentNote.map((n, i) =>
+          i === m.enrollmentNote.length - 1 ? <h3 class="closing">{n}</h3> : <p class="note">{n}</p>,
+        )
+      }
+      <p class="cta">
+        <a class="btn btn-orange" href={`tel:+1${m.phone}`}><Icon name="phone" /> {m.phoneDisplay}</a>
+        <a class="tty" href="tel:711">TTY: 711</a>
+      </p>
+    </div>
+  </section>
+
+  <section class="disclaimers">
+    <div class="wrap">
+      {m.disclaimers.map((d) => <p>{d}</p>)}
+      <p class="mid">{m.materialId}</p>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .hero {
+    background: var(--panel);
+    padding-block: clamp(48px, 7vw, 96px) 40px;
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+    gap: 48px;
+    align-items: center;
+  }
+
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .eyebrow :global(svg) {
+    color: var(--orange-deep);
+  }
+
+  .zip {
+    display: flex;
+    gap: 12px;
+    max-width: 520px;
+    margin-top: 28px;
+  }
+
+  .zip label {
+    position: relative;
+    flex: 1;
+    display: flex;
+    align-items: center;
+  }
+
+  .zip label :global(svg) {
+    position: absolute;
+    left: 16px;
+    color: var(--ink-faint);
+  }
+
+  .zip input {
+    width: 100%;
+    min-height: 52px;
+    border: 1.5px solid var(--rule);
+    border-radius: var(--r-pill);
+    background: var(--paper);
+    font: 500 1rem var(--body);
+    color: var(--ink);
+    padding: 0 18px 0 44px;
+  }
+
+  .zip input:focus {
+    outline: none;
+    border-color: var(--ink);
+  }
+
+  .photo {
+    display: block;
+    width: 100%;
+    max-height: 600px;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+    object-position: 30% 20%;
+    border-radius: var(--r-lg);
+  }
+
+  .call {
+    max-width: 520px;
+    margin-top: 28px;
+    padding-top: 24px;
+    border-top: 1px solid var(--rule);
+  }
+
+  .call-line {
+    font: 600 0.95rem var(--sans);
+    color: var(--ink);
+  }
+
+  .number {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    font: 650 clamp(1.6rem, 3vw, 2.1rem) var(--sans);
+    letter-spacing: -0.02em;
+    color: var(--ink);
+    text-decoration: none;
+  }
+
+  .number :global(svg) {
+    color: var(--orange-deep);
+  }
+
+  .tty {
+    display: block;
+    margin-top: 4px;
+    font-weight: 600;
+    color: var(--ink-soft);
+  }
+
+  .hours {
+    display: flex;
+    gap: 8px;
+    margin: 12px 0 0;
+    font-size: 0.9rem;
+  }
+
+  .hours :global(svg) {
+    flex: none;
+    margin-top: 4px;
+  }
+
+  .carriers {
+    margin-top: 40px;
+    font-size: 0.82rem;
+    color: var(--ink-faint);
+  }
+
+  .glossary {
+    margin-top: 40px;
+  }
+
+  .two-col {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 40px;
+    margin-top: 28px;
+  }
+
+  .two-col > div {
+    border-top: 2px solid var(--ink);
+    padding-top: 20px;
+  }
+
+  .cta {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 16px;
+    margin-top: 20px;
+  }
+
+  .cta .tty {
+    margin: 0;
+  }
+
+  .closing {
+    max-width: 40em;
+    margin-top: 32px;
+  }
+
+  .enroll {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 40px;
+    margin: 32px 0;
+  }
+
+  .enroll > div {
+    border-top: 2px solid var(--ink);
+    padding-top: 20px;
+  }
+
+  .note {
+    max-width: 48em;
+  }
+
+  .disclaimers {
+    padding-block: 40px;
+    border-top: 1px solid var(--rule);
+    font-size: 0.84rem;
+    color: var(--ink-faint);
+  }
+
+  .mid {
+    font-family: ui-monospace, monospace;
+    font-size: 0.78rem;
+  }
+
+  @media (max-width: 900px) {
+    .grid,
+    .two-col,
+    .enroll {
+      grid-template-columns: 1fr;
+    }
+
+    .photo {
+      aspect-ratio: 4 / 3;
+      object-position: 40% 42%;
+    }
+
+  }
+
+  @media (max-width: 520px) {
+    .zip {
+      flex-direction: column;
+    }
+  }
+</style>

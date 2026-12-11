@@ -1,0 +1,366 @@
+---
+import Base from "../layouts/Base.astro";
+import QuoteBox from "../components/QuoteBox.astro";
+import Icon from "../components/Icon.astro";
+import PostCard from "../components/PostCard.astro";
+import CtaBand from "../components/CtaBand.astro";
+import { products } from "../data/products";
+import posts from "../data/posts";
+
+const latest = [
+  posts.find((p) => p.topic === "auto")!,
+  posts.find((p) => p.topic === "final-expense")!,
+  posts.filter((p) => p.topic === "auto")[1],
+];
+
+const steps = [
+  {
+    icon: "pin",
+    title: "Enter your zip code",
+    text: "Pick the type of insurance you need. Rates depend a lot on where you live, so we start there.",
+  },
+  {
+    icon: "list",
+    title: "Answer a few questions",
+    text: "A short form about you and what you want covered. Most people finish in under three minutes.",
+  },
+  {
+    icon: "scale",
+    title: "Compare your options",
+    text: "Insurance companies and agents in our network follow up with quotes. You decide if, and with whom, to buy.",
+  },
+];
+---
+
+<Base
+  title="Insurance Purse | Compare Auto, Home, Health and Final Expense Insurance Quotes"
+  description="Compare insurance quotes for auto, home, health, Medicare Advantage, and final expense coverage. Free, no obligation, and takes about three minutes."
+>
+  <section class="hero">
+    <div class="wrap grid">
+      <div class="copy">
+        <span class="eyebrow">Free insurance comparison</span>
+        <h1>Keep more money <span class="hl">in your purse.</span></h1>
+        <p class="lede">
+          Compare quotes for auto, home, health, Medicare Advantage, and final expense insurance. Tell us what you
+          need, and we'll connect you with insurance companies and agents who can quote it.
+        </p>
+        <QuoteBox />
+      </div>
+
+      <div class="art" aria-hidden="true">
+        <div class="ring">
+          <img class="purse" src="/brand/ip-tile-256.webp" alt="" width="256" height="256" />
+          {
+            products.map((p, i) => (
+              <span class="orbit" style={`--i:${i}`}>
+                <Icon name={p.icon} size={22} />
+              </span>
+            ))
+          }
+        </div>
+        <span class="chip c1"><Icon name="check" size={16} /> Free to use</span>
+        <span class="chip c2"><Icon name="clock" size={16} /> About 3 minutes</span>
+        <span class="chip c3"><Icon name="lock" size={16} /> No obligation</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="insurance">
+    <div class="wrap">
+      <span class="eyebrow">What we compare</span>
+      <h2>Five kinds of coverage.<br />One simple way to shop.</h2>
+      <div class="products">
+        {
+          products.map((p) => (
+            <a class="product" href={`/${p.slug}`}>
+              <span class="icon">
+                <Icon name={p.icon} />
+              </span>
+              <h3>{p.title}</h3>
+              <p>{p.blurb}</p>
+              <span class="more">
+                Learn more <Icon name="arrow" size={17} />
+              </span>
+            </a>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="section panel" id="how-it-works">
+    <div class="wrap">
+      <span class="eyebrow">How it works</span>
+      <h2>Three steps. No pressure.</h2>
+      <ol class="steps">
+        {
+          steps.map((s, i) => (
+            <li>
+              <span class="num">0{i + 1}</span>
+              <Icon name={s.icon} size={28} class="step-icon" />
+              <h3>{s.title}</h3>
+              <p>{s.text}</p>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="head-row">
+        <div>
+          <span class="eyebrow">Insurance guides</span>
+          <h2>Answers to the tough questions.</h2>
+        </div>
+        <a class="btn btn-ghost" href="/guides">All guides <Icon name="arrow" /></a>
+      </div>
+      <div class="posts">
+        {latest.map((p) => <PostCard post={p} />)}
+      </div>
+    </div>
+  </section>
+
+  <CtaBand />
+</Base>
+
+<style>
+  .hero {
+    background: var(--panel);
+    padding-block: clamp(48px, 8vw, 104px);
+    overflow: hidden;
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+    gap: 56px;
+    align-items: center;
+  }
+
+  .lede {
+    margin-bottom: 32px;
+  }
+
+  /* Ring of the five lines around the purse mark */
+  .art {
+    position: relative;
+    aspect-ratio: 1;
+    max-width: 460px;
+    width: 100%;
+    justify-self: center;
+    container-type: inline-size;
+  }
+
+  .ring {
+    position: absolute;
+    inset: 8%;
+    border-radius: 50%;
+    border: 2px solid var(--orange);
+    background: var(--paper);
+    box-shadow: inset 0 0 0 18px var(--panel), inset 0 0 0 19px var(--rule);
+  }
+
+  .purse {
+    position: absolute;
+    inset: 25%;
+    width: 50%;
+    height: 50%;
+    border-radius: 22%;
+    filter: drop-shadow(0 10px 18px rgb(11 42 91 / 18%));
+  }
+
+  .orbit {
+    --a: calc(var(--i) * 72deg - 90deg);
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 54px;
+    height: 54px;
+    margin: -27px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: var(--paper);
+    border: 1px solid var(--rule);
+    color: var(--ink);
+    box-shadow: var(--shadow);
+    /* ring radius is 42% of the art box */
+    transform: rotate(var(--a)) translate(42cqw) rotate(calc(var(--a) * -1));
+  }
+
+  .chip {
+    position: absolute;
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 9px 15px;
+    border-radius: var(--r-pill);
+    background: var(--paper);
+    border: 1px solid var(--rule);
+    box-shadow: var(--shadow);
+    font: 600 0.88rem var(--sans);
+    color: var(--ink);
+    white-space: nowrap;
+  }
+
+  .chip :global(svg) {
+    color: var(--orange-deep);
+  }
+
+  .c1 {
+    top: 12%;
+    left: -6%;
+  }
+
+  .c2 {
+    top: 62%;
+    right: -10%;
+  }
+
+  .c3 {
+    bottom: 1%;
+    left: 2%;
+  }
+
+  .products {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 16px;
+    margin-top: 40px;
+  }
+
+  .product {
+    display: flex;
+    flex-direction: column;
+    padding: 24px 22px;
+    border: 1px solid var(--rule);
+    border-radius: var(--r-md);
+    background: var(--paper);
+    color: inherit;
+    text-decoration: none;
+    transition: border-color 0.15s, transform 0.15s;
+  }
+
+  .product:hover {
+    border-color: var(--ink);
+    transform: translateY(-2px);
+  }
+
+  .icon {
+    width: 48px;
+    height: 48px;
+    display: grid;
+    place-items: center;
+    border-radius: 12px;
+    background: var(--orange-tint);
+    color: var(--orange-deep);
+    margin-bottom: 18px;
+  }
+
+  .product h3 {
+    font-size: 1.15rem;
+  }
+
+  .product p {
+    font-size: 0.95rem;
+  }
+
+  .more {
+    margin-top: auto;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font: 600 0.95rem var(--sans);
+    color: var(--ink);
+  }
+
+  .steps {
+    list-style: none;
+    padding: 0;
+    margin: 40px 0 0;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 40px;
+  }
+
+  .steps li {
+    border-top: 2px solid var(--ink);
+    padding-top: 22px;
+    position: relative;
+  }
+
+  .num {
+    position: absolute;
+    top: 22px;
+    right: 0;
+    font: 600 0.85rem var(--sans);
+    color: var(--ink-faint);
+  }
+
+  .steps :global(.step-icon) {
+    color: var(--orange-deep);
+    margin-bottom: 16px;
+  }
+
+  .head-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 24px;
+    flex-wrap: wrap;
+    margin-bottom: 36px;
+  }
+
+  .head-row h2 {
+    margin: 0;
+  }
+
+  .posts {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+  }
+
+  @media (max-width: 1060px) {
+    .grid {
+      grid-template-columns: 1fr;
+    }
+
+    .art {
+      display: none;
+    }
+
+    .products {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 900px) {
+    .grid {
+      grid-template-columns: 1fr;
+    }
+
+    .art {
+      display: none;
+    }
+
+    .steps,
+    .posts {
+      grid-template-columns: 1fr;
+      gap: 24px;
+    }
+
+    .products {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 520px) {
+    .products {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
